@@ -28,6 +28,7 @@ words:
   - applicationsets
   - appset
   - arbitre
+  - argjson
   - Artix
   - autostash
   - buildx
@@ -50,6 +51,7 @@ words:
   - extraheader
   - fkill
   - fpath
+  - fromdateiso
   - gclean
   - getent
   - gloa
@@ -113,6 +115,7 @@ words:
   - subshell
   - tamasfe
   - taplo
+  - todateiso
   - toplevel
   - trixie
   - truecolor
