@@ -62,7 +62,7 @@ jobs:
       source-date-epoch: ${{ steps.version.outputs.source_date_epoch }}
     steps:
       - name: Harden the Runner (Egress Audit)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - name: Check Out
@@ -73,7 +73,7 @@ jobs:
       # No tool cache in a publishing workflow: a poisoned cache entry (written by any run that can
       # write caches) would otherwise reach the signed release.
       - name: Install Tools (mise)
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       # A push to main builds `edge`: the next release's version plus the commit, e.g.
@@ -109,7 +109,7 @@ jobs:
       contents: read
       id-token: write # keyless signing of the provenance, signed GHA cache
       packages: write # push ghcr.io/<owner>/toolchain/ci by digest
-    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
+    uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
     with:
       target: ci
       output: image
@@ -156,7 +156,7 @@ jobs:
       security-events: write # vulnerability findings to code scanning
     steps:
       - name: Harden the Runner (Egress Audit)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - name: Check Out
@@ -164,7 +164,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       - name: Log In to GHCR
@@ -184,7 +184,7 @@ jobs:
       # Uploaded even when the gate fails, so the blocking findings show up in the Security tab.
       - name: Vulnerability Findings to Code Scanning
         if: ${{ !cancelled() && hashFiles('sarif/ci.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: sarif/ci.sarif
           category: trivy-ci-${{ matrix.arch }}
@@ -206,7 +206,7 @@ jobs:
       contents: read
       id-token: write # keyless signing of the provenance, signed GHA cache
       packages: write # pull ci, push ghcr.io/<owner>/toolchain/dev by digest
-    uses: docker/github-builder/.github/workflows/bake.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
+    uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
     with:
       target: dev
       output: image
@@ -256,7 +256,7 @@ jobs:
       security-events: write # vulnerability findings to code scanning
     steps:
       - name: Harden the Runner (Egress Audit)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - name: Check Out
@@ -264,7 +264,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       - name: Log In to GHCR
@@ -284,7 +284,7 @@ jobs:
           sarif-prefix: sarif/
       - name: Vulnerability Findings to Code Scanning
         if: ${{ !cancelled() && hashFiles('sarif/dev.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: sarif/dev.sarif
           category: trivy-dev-${{ matrix.arch }}
@@ -320,7 +320,7 @@ jobs:
       IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/release.yml@${{ github.ref }}
     steps:
       - name: Harden the Runner (Egress Audit)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - name: Check Out
@@ -330,7 +330,7 @@ jobs:
           # The write token stays out of .git/config; only the tag push below gets it.
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           cache: false
       - name: Log In to GHCR
