@@ -1,3 +1,4 @@
 # Generated or vendored, or not ours to reformat (.gitignore'd paths are skipped automatically).
 **/*.lock
+.config/mise/locks/
 config/home/.config/k9s/skins/

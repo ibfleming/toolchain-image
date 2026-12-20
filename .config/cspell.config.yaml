@@ -15,6 +15,7 @@ ignorePaths:
   - LICENSE # verbatim Apache-2.0 text
   - "**/*.asc" # armored PGP keys
   - "**/*.lock"
+  - .config/mise/locks/** # mise's npm dependency locks (generated, beside .config/mise.lock)
   - config/home/.config/k9s/skins/**
   - .claude/.scratch/**
   - docs/design/image-family-and-supply-chain.md # research records (quotes, sources)
