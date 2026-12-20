@@ -13,6 +13,10 @@ metadataTest:
       value: local
     - key: UV_PYTHON_DOWNLOADS
       value: never
+    # mise must not prune the image's cache: a non-root user can't write it, and mise warns on
+    # ~1% of runs (a pruning pass is random, so only this check catches a regression reliably).
+    - key: MISE_CACHE_PRUNE_AGE
+      value: 0s
 
 commandTests:
   - name: default user is root (GHA/Azure DevOps container jobs)

@@ -12,6 +12,8 @@ set -euo pipefail
 # The image's mise (see the Dockerfile's ENV). Set here, not inherited: an
 # interactive shell points mise at the user's own layer instead (zsh
 # conf.d/05-mise-user), and `versions` must still report the image's tools.
+# No cache pruning: as a non-root user it can't write the image's cache, and
+# mise would warn about that on STDERR.
 readonly IMAGE_MISE_DATA_DIR="/opt/mise"
 readonly IMAGE_MISE_CACHE_DIR="/var/cache/mise"
 readonly CI_MANIFEST="/etc/mise/mise.toml"
@@ -37,6 +39,7 @@ readonly JQ_INSTALLED='to_entries[] | .key as $t | .value[]
 list_mise() {
   MISE_DATA_DIR="${IMAGE_MISE_DATA_DIR}" \
     MISE_CACHE_DIR="${IMAGE_MISE_CACHE_DIR}" \
+    MISE_CACHE_PRUNE_AGE=0s \
     MISE_GLOBAL_CONFIG_FILE="$1" \
     mise ls --global --json | jq -r "${JQ_INSTALLED}"
 }

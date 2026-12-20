@@ -82,8 +82,11 @@ RUN case "${TARGETARCH}" in \
   && mise --version
 
 # The image's own mise: its tools in /opt/mise, its config in /etc/mise, installs locked.
+# MISE_CACHE_PRUNE_AGE=0s: no automatic cache pruning. The cache is part of the image, and a
+# non-root user can't write it: mise's pruning pass (on ~1% of runs) then warns on STDERR.
 ENV MISE_DATA_DIR=/opt/mise \
     MISE_CACHE_DIR=/var/cache/mise \
+    MISE_CACHE_PRUNE_AGE=0s \
     MISE_GLOBAL_CONFIG_FILE=/etc/mise/mise.toml \
     MISE_LOCKED=1
 
