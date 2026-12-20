@@ -64,11 +64,11 @@ jobs:
           persist-credentials: false
       - name: Install Tools (mise)
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      # Online jactionlint rules (impostor commits, version comments vs. pinned SHAs, known-vulnerable
+      # Online arbitre rules (impostor commits, version comments vs. pinned SHAs, known-vulnerable
       # actions) need the GitHub API; a local `make lint` stays offline.
       - name: Formatting and Lint
         env:
-          JACTIONLINT_ONLINE: "1"
+          ARBITRE_ONLINE: "1"
           GITHUB_TOKEN: ${{ github.token }}
         run: make lint
       - name: Conventional Commits (Pushed Commits)

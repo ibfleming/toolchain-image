@@ -7,8 +7,10 @@ container-structure-test = "1.22.1"
 editorconfig-checker = "4.1.0"
 shfmt = "3.15.0"
 shellcheck = "0.12.0"
-# GitHub Actions lint + security audit (actionlint checks plus zizmor-equivalent rules).
-jactionlint = "2.7.2"
+# GitHub Actions lint + security audit (actionlint checks plus zizmor-equivalent rules); formerly
+# jactionlint. The explicit github: backend lets Renovate track it (its copy of the mise registry
+# may not know the short name yet); mise verifies the release's GitHub artifact attestation.
+"github:jdx/arbitre" = "3.1.0"
 taplo = "0.10.0"
 # release pipeline: vulnerability gate + keyless signing (also usable locally: make scan)
 trivy = "0.77.0"

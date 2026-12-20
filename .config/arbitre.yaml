@@ -1,9 +1,9 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json
 # GitHub Actions lint and security audit (`make lint`): actionlint's checks (syntax, expressions,
 # shellcheck on run: scripts) plus zizmor-equivalent security rules. The Makefile passes this file
-# with --config-file; a bare `jactionlint` reads .github/jactionlint.yaml and runs without it.
+# with --config-file; a bare `arbitre` reads .github/arbitre.yaml and runs without it.
 # Online rules (impostor commits, version comments vs. pinned SHAs, known-vulnerable actions) run
-# in CI, where JACTIONLINT_ONLINE=1 is set; locally: JACTIONLINT_ONLINE=1 make lint.
+# in CI, where ARBITRE_ONLINE=1 is set; locally: ARBITRE_ONLINE=1 make lint.
 profile: pedantic
 
 rules:

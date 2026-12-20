@@ -27,9 +27,9 @@ network or a display, which CI has).
 
 - **Add or bump a tool:** edit a manifest in `toolchain/`, run `make lock`, add a probe to
   `tests/smoke.sh` (the test fails without one), then `make build test`.
-- **Change a workflow:** `make lint` audits workflows with jactionlint. Pin actions to a full
+- **Change a workflow:** `make lint` audits workflows with arbitre. Pin actions to a full
   commit SHA with a version comment; an action from a new owner must be added to
-  `.config/jactionlint.yaml`.
+  `.config/arbitre.yaml`.
 - **Change the shell config:** `make shell-live` mounts `config/` over the image, so edits apply
   without a rebuild.
 

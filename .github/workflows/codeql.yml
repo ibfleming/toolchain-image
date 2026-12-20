@@ -1,5 +1,5 @@
 # CodeQL static analysis. "actions" analyzes the workflows themselves (injection, untrusted
-# checkouts, excessive permissions), complementing jactionlint in `make lint`;
+# checkouts, excessive permissions), complementing arbitre in `make lint`;
 # "javascript-typescript" covers the repository's few scripts (screenshots renderer, commitlint
 # config). Shell and the Dockerfile aren't CodeQL languages: shellcheck and hadolint cover them.
 # Findings go to code scanning (Security tab).
