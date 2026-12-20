@@ -17,7 +17,7 @@ CI_IMG  := toolchain/ci:local
 DEV_IMG := toolchain/dev:local
 MISE_IMG := toolchain/mise:local
 
-.PHONY: help builder lint fmt spell lock scan check-commits check-pr-title screenshots changelog
+.PHONY: help builder lint fmt spell lock lock-check scan check-commits check-pr-title screenshots changelog
 .PHONY: build bake-print shell shell-live shell-kube-demo
 .PHONY: test test-ci test-structure test-smoke test-parity test-k9s test-starship test-docker clean
 .PHONY: test-structure-ci test-structure-dev test-smoke-ci test-smoke-dev test-metadata size
@@ -50,7 +50,18 @@ lint: ## Check formatting + lint on every file (CI gate; `make fmt` fixes most o
   prettier --check --log-level warn .
   markdownlint-cli2
   hadolint --config .config/hadolint.yaml Dockerfile
+  scripts/check_pins.sh Dockerfile
   arbitre --config-file .config/arbitre.yaml --strict-exit
+  @$(MAKE) -s lock-check
+
+# Offline, like a locked install: each toolchain manifest alone (its own global config, no system
+# config, so a dev container's /etc/mise stays out) for the image's platforms, then the repo tooling.
+lock-check: ## Fail when a mise.lock no longer matches its manifest (`make lock`, or `mise lock` for .config, fixes it)
+  @for dir in toolchain toolchain/dev toolchain/shell; do \
+    (cd / && MISE_GLOBAL_CONFIG_FILE="$(CURDIR)/$$dir/mise.toml" MISE_SYSTEM_DIR=/nonexistent \
+      mise lock --check --global --platform linux-x64,linux-arm64 -q) || exit 1; \
+  done
+  mise lock --check -q
 
 fmt: ## Apply formatters in place (shfmt, taplo, prettier, markdownlint fixes); policy from .editorconfig
   shfmt --write $(SH_SCRIPTS) $(ZSH_FILES)
