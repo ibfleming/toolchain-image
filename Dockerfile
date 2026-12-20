@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.28
+# syntax=docker/dockerfile:1.29
 #
 # One Dockerfile, two published images:
 #
@@ -12,7 +12,7 @@
 # (by digest), mise and the Docker CLI (each verified by signature or signing key); the zsh plugins
 # are pinned by commit in config/zsh/plugins.txt.
 
-ARG BASE_IMAGE=debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+ARG BASE_IMAGE=debian:trixie-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747
 
 
 # ==================================================================================================
@@ -58,7 +58,7 @@ ARG TARGETARCH
 # bump is complete on its own. The key expires 2028-01-02: when verification starts failing,
 # refresh config/keys/mise-release.asc from keys.openpgp.org.
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=2026.11.6
+ARG MISE_VERSION=2026.12.14
 ARG MISE_GPG_FPR=24853EC9F655CE80B48E6C3A8B81C9D17413A06D
 COPY config/keys/mise-release.asc /tmp/mise-release.asc
 RUN case "${TARGETARCH}" in \
@@ -187,7 +187,7 @@ ARG TARGETARCH
 ARG DOCKER_GPG_FPR=9DC858229FC7DD38854AE2D88D81803C0EBFCD88
 # editorconfig-checker-disable-next-line
 # renovate: datasource=deb depName=docker-ce-cli registryUrl=https://download.docker.com/linux/debian?suite=trixie&components=stable&binaryArch=amd64
-ARG DOCKER_CLI_VERSION=5:29.9.3-1~debian.13~trixie
+ARG DOCKER_CLI_VERSION=5:29.10.2-1~debian.13~trixie
 COPY config/keys/docker-release.asc /tmp/docker-release.asc
 COPY --chmod=0755 image/docker_socket_init.sh /usr/local/sbin/docker-socket-init
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \

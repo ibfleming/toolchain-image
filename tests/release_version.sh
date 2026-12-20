@@ -92,6 +92,9 @@ case "${FAKE_GH}" in
 esac
 EOF
   chmod +x "${WORK}/bin/gh"
+  # Leave out the host's git config: tag.gpgSign would make `git tag` want a
+  # message, and tag.sort or commit signing would change what the test sees.
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
   git -C "${WORK}/repo" init -q -b main
   git -C "${WORK}/repo" config user.email test@example.com
   git -C "${WORK}/repo" config user.name test

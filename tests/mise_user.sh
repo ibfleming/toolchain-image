@@ -145,8 +145,8 @@ workspace_trust() {
     zsh -i -c 'mise env' 2>&1 || true)"
   untrusted="$(docker exec -u vscode -w "${WORKSPACE}" "${CONTAINER}" \
     zsh -i -c 'mise env' 2>&1 || true)"
-  [[ "${trusted}" == *"DEMO_TRUSTED=yes"* && "${trusted}" != *"not trusted"* &&
-    "${untrusted}" == *"not trusted"* ]]
+  [[ "${trusted}" == *"DEMO_TRUSTED=yes"* && "${trusted}" != *"not trusted"*
+    && "${untrusted}" == *"not trusted"* ]]
 }
 
 #######################################

@@ -9,6 +9,9 @@
 set -euo pipefail
 
 readonly REPO_DIR="${BASH_SOURCE[0]%/*}/.."
+# Sort and compare in the C locale, as print-versions sorts in the image: in a
+# host locale such as en_US.UTF-8, aqua:Kitware/CMake sorts among lowercase.
+export LC_ALL=C
 # The [tools] table of a mise.toml as sorted `tool=version` lines.
 # shellcheck disable=SC2016 # awk fields, not shell variables
 readonly AWK_TOOLS='

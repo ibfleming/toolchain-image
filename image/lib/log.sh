@@ -27,8 +27,8 @@
 
 [[ -n "${_TOOLCHAIN_LOG_LOADED:-}" ]] && return 0
 
-if ((BASH_VERSINFO[0] < 4 || (BASH_VERSINFO[0] == 4 && \
-  BASH_VERSINFO[1] < 2))); then
+if ((BASH_VERSINFO[0] < 4 || (BASH_VERSINFO[0] == 4
+  && BASH_VERSINFO[1] < 2))); then
   echo "log.sh: needs bash 4.2 or newer (this is ${BASH_VERSION})" >&2
   return 1
 fi

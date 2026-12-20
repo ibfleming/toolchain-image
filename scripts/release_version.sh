@@ -121,8 +121,8 @@ next_tag() {
   patch="${BASH_REMATCH[3]}"
   bump="$(bump_since "${latest}")"
   # Below 1.0.0, a breaking change is a minor bump; asking for major is 1.0.0.
-  if [[ "${bump}" == "major" && "${major}" -eq 0 &&
-    "${RELEASE_BUMP:-auto}" == "auto" ]]; then
+  if [[ "${bump}" == "major" && "${major}" -eq 0
+    && "${RELEASE_BUMP:-auto}" == "auto" ]]; then
     bump="minor"
   fi
   case "${bump}" in
