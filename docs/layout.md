@@ -53,6 +53,10 @@ with `make lint`:
 In `.config/`, mise, cspell and git-cliff find their files on their own; commitlint, hadolint and
 arbitre are pointed there by the Makefile (`--config`, `--config-file`).
 
+mise locks the repository tooling in `.config/mise.lock`, and the npm tools' dependency graphs in
+`.config/mise/locks/`; both are generated (`mise lock`, or Renovate with each bump), so the linters
+skip them.
+
 Hosts that install the shell read `config/zsh`, `config/starship`, `config/git` and
 `toolchain/shell` from a pinned commit, so those paths are an interface: moving them breaks hosts at
 their next update.
