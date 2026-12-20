@@ -90,7 +90,7 @@ jobs:
             runner: ubuntu-26.04
           - arch: arm64
             runner: ubuntu-26.04-arm
-    # Builds without a cache (a cold arm64 job takes ~4 min; only releases keep a build cache), so a
+    # Builds without a cache (a cold arm64 job takes ~4 min; releases don't keep one either), so a
     # run takes the same time whatever changed.
     timeout-minutes: 45
     permissions:

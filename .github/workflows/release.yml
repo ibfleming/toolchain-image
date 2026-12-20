@@ -107,7 +107,7 @@ jobs:
     needs: [prepare]
     permissions:
       contents: read
-      id-token: write # keyless signing of the provenance, signed GHA cache
+      id-token: write # keyless signing of the provenance
       packages: write # push ghcr.io/<owner>/toolchain/ci by digest
     uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
     with:
@@ -115,9 +115,9 @@ jobs:
       output: image
       push: true
       sbom: true
-      cache: true
-      # APT_REFRESH: a new value per run rebuilds the apt layers, so every release (and edge) ships
-      # Debian's current packages instead of cached ones.
+      # No build cache: APT_REFRESH (a new value per run) rebuilds the apt layers, so every release
+      # (and edge) ships Debian's current packages, and every layer after it misses the cache by
+      # design. A cache reused nothing (0 cached layers) and took 30-55 s to export per build job.
       vars: |
         PLATFORMS=linux/amd64,linux/arm64
         VERSION=${{ needs.prepare.outputs.version }}
@@ -204,15 +204,14 @@ jobs:
     needs: [prepare, bake-ci, test-ci]
     permissions:
       contents: read
-      id-token: write # keyless signing of the provenance, signed GHA cache
+      id-token: write # keyless signing of the provenance
       packages: write # pull ci, push ghcr.io/<owner>/toolchain/dev by digest
     uses: docker/github-builder/.github/workflows/bake.yml@d05aa2abdc70e01efba93e917b2f135d31e5151e # v1.22.0
     with:
       target: dev
       output: image
       push: true
-      sbom: true
-      cache: true
+      sbom: true # no build cache, as for ci
       vars: |
         PLATFORMS=linux/amd64,linux/arm64
         VERSION=${{ needs.prepare.outputs.version }}
