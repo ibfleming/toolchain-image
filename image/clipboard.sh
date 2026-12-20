@@ -172,8 +172,8 @@ main() {
   if [[ -n "${filter}" ]]; then
     cat -- "${DATA}"
   fi
-  if [[ -n "${rmlastnl}" && -s "${DATA}" &&
-    "$(tail -c 1 -- "${DATA}" | od -An -tx1)" == " 0a" ]]; then
+  if [[ -n "${rmlastnl}" && -s "${DATA}"
+    && "$(tail -c 1 -- "${DATA}" | od -An -tx1)" == " 0a" ]]; then
     truncate -s -1 -- "${DATA}"
   fi
   # The real xclip reads the text, then keeps serving it in the background:

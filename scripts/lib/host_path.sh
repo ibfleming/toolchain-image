@@ -27,9 +27,9 @@ host_path::of() {
   local path="$1"
   local local_root="${LOCAL_WORKSPACE_FOLDER:-}"
   local container_root="${CONTAINER_WORKSPACE_FOLDER:-}"
-  if [[ -n "${local_root}" && -n "${container_root}" &&
-    ("${path}" == "${container_root}" ||
-    "${path}" == "${container_root}/"*) ]]; then
+  if [[ -n "${local_root}" && -n "${container_root}"
+    && ("${path}" == "${container_root}"
+    || "${path}" == "${container_root}/"*) ]]; then
     echo "${local_root}${path#"${container_root}"}"
   else
     echo "${path}"
