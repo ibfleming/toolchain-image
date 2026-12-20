@@ -1,0 +1,52 @@
+# The alarm for when pins stop moving: one issue (label stale-pins) when a Renovate PR is older than
+# 14 days, the latest release older than 10 days, or the last release.yml / weekly-rebuild.yml run
+# on main failed (including one that never started). The issue is updated while that lasts and
+# closes itself once it's over. Logic and limits: scripts/stale_pins.sh.
+name: Stale Pins
+
+on:
+  schedule:
+    # Daily, so a broken release is reported the next morning. Off the hour (scheduled runs at the
+    # top of the hour are delayed or dropped first).
+    - cron: "37 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: stale-pins
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: Check Pins and Releases
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # the script, and the releases
+      pull-requests: read # Renovate's open PRs
+      actions: read # release and weekly rebuild runs
+      issues: write # open, update or close the issue
+    steps:
+      - name: Harden the Runner (Egress Allowlist)
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: block
+          disable-sudo-and-containers: true
+          # The checkout, and the GitHub API through the runner's gh (jq is preinstalled too).
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+      - name: Check Out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: scripts/stale_pins.sh
