@@ -319,13 +319,13 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools."npm:@commitlint/cli"]]
 version = "21.3.0"
-aube = { path = "mise/locks/npm-commitlint-cli/21.3.0", digest = "sha256:b3a67022d0f14ab75965e75088bfe08ccb581c7265e23004da6231e5ceec235e" }
+aube = { path = "mise/locks/npm-commitlint-cli/21.3.0", digest = "sha256:0770b097b1227b6d29a8e564611b49eafccb48ed81ad3c993cadd4017965175e" }
 backend = "npm:@commitlint/cli"
 specifiers = ["21.3.0"]
 
 [[tools."npm:@commitlint/config-conventional"]]
 version = "21.3.0"
-aube = { path = "mise/locks/npm-commitlint-config-conventional/21.3.0", digest = "sha256:4a87abb5d47646d1e61709fdaad107ea3d26b0be351863933e7521459d8b71b9" }
+aube = { path = "mise/locks/npm-commitlint-config-conventional/21.3.0", digest = "sha256:82ed34a1e81abebe5299a66f04c2af6d0f82cb95f87a344255a443882e62f7dc" }
 backend = "npm:@commitlint/config-conventional"
 specifiers = ["21.3.0"]
 
