@@ -63,7 +63,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
       # Online arbitre rules (impostor commits, version comments vs. pinned SHAs, known-vulnerable
       # actions) need the GitHub API; a local `make lint` stays offline.
       - name: Formatting and Lint
@@ -105,7 +105,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
       # A run uses ~7 GB (images, then Trivy's export of dev); runners start with ~15 GB free.
       - name: Disk Space (Images Are ~2 GB Each; Trivy Exports Them Again)
         run: scripts/free_disk.sh 20
