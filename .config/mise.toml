@@ -1,7 +1,7 @@
 # Tools for working ON this repo (lint/format/test the image), not tools baked INTO it.
 # The image's toolchain manifest is toolchain/mise.toml.
 [tools]
-hadolint = "2.17.0"
+hadolint = "2.20.0"
 container-structure-test = "1.22.1"
 # Binary is `editorconfig-checker` (4.x registry) or `ec` (older); the Makefile resolves either.
 editorconfig-checker = "4.1.0"
@@ -10,7 +10,7 @@ shellcheck = "0.12.0"
 # GitHub Actions lint + security audit (actionlint checks plus zizmor-equivalent rules); formerly
 # jactionlint. The explicit github: backend lets Renovate track it (its copy of the mise registry
 # may not know the short name yet); mise verifies the release's GitHub artifact attestation.
-"github:jdx/arbitre" = "3.1.0"
+"github:jdx/arbitre" = "v3.3.0"
 taplo = "0.10.0"
 # release pipeline: vulnerability gate + keyless signing (also usable locally: make scan)
 trivy = "0.77.0"

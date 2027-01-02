@@ -73,7 +73,7 @@ jobs:
       # No tool cache in a publishing workflow: a poisoned cache entry (written by any run that can
       # write caches) would otherwise reach the signed release.
       - name: Install Tools (mise)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           cache: false
       # A push to main builds `edge`: the next release's version plus the commit, e.g.
@@ -164,7 +164,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           cache: false
       - name: Log In to GHCR
@@ -263,7 +263,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           cache: false
       - name: Log In to GHCR
@@ -329,7 +329,7 @@ jobs:
           # The write token stays out of .git/config; only the tag push below gets it.
           persist-credentials: false
       - name: Install Tools (mise)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
           cache: false
       - name: Log In to GHCR
